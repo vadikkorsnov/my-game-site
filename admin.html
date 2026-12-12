@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+        <!-- НАВИГАЦИЯ С КНОПКОЙ ВОЙТИ                  -->
+    <!-- ========================================== -->
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="site2.html">Игры</a></li>
+            <li><a href = "site2.html">Рекорды</a></li>
+            <li><a href = "admin.html">Административная панель</a></li>
+        </ul>
+        
+        <!-- Кнопка "Войти" (показывается, если не авторизован) -->
+        <button id="login-btn" class="login-btn">Войти</button>
+        
+        <!-- Профиль пользователя (показывается, если авторизован) -->
+        <div id="user-menu" class="user-menu" style="display: none;">
+            <span id="user-display-name" class="user-name">Пользователь</span>
+            <button id="logout-btn" class="logout-btn-small">Выйти</button>
+        </div>
+    </nav>
+<!-- ============================================== -->
+<!-- МОДАЛЬНОЕ ОКНО АУТЕНТИФИКАЦИИ -->
+<!-- ============================================== -->
+<div class="auth-modal" id="auth-modal">
+    <div class="auth-modal-window">
+        <!-- Кнопка закрытия -->
+        <button class="modal-close" id="modal-close">✕</button>
+
+        <!-- Заголовок -->
+        <h2 class="auth-title">Добро пожаловать!</h2>
+
+        <!-- Вкладки -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Вход</button>
+            <button class="auth-tab" data-tab="register">Регистрация</button>
+        </div>
+
+        <!-- Форма входа -->
+        <form id="login-form" class="auth-form active">
+            <div class="form-group">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Пароль:</label>
+                <input type="password" id="login-password" placeholder="••••••" required>
+            </div>
+            <button type="submit" class="auth-btn">Войти</button>
+        </form>
+
+        <!-- Форма регистрации -->
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="register-name">Имя:</label>
+                <input type="text" id="register-name" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Email:</label>
+                <input type="email" id="register-email" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Пароль (мин. 6 символов):</label>
+                <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+            </div>
+            <button type="submit" class="auth-btn">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+<div class="game-card">
+    <h3>🎮 Наши игры</h3>
+    <p>Смотри каталог популярных компьютерных игр!</p>
+
+    <a href="site2.html" class="go-games-btn">
+        Перейти ко всем играм
+    </a>
+</div> 
+    <!-- ЗАГОЛОВОК -->
+   
+   <h1 style="text-align: center; margin: 30px 0; color: dodgerblue;">
+    ⚙️ Административная панель
+</h1>
+
+    <!-- БЛОК ПРОВЕРКИ ДОСТУПА -->
+    <div id="access-denied" style="display: none; text-align: center; padding: 50px;">
+        <h2 style="color: #e74c3c;">❌ Доступ запрещён</h2>
+        <p style="color:dodgerblue;">У вас нет прав для просмотра этой страницы.</p>
+        <a href="index.html" style="color: #3498db;">Вернуться на главную</a>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ АДМИНКИ -->
+    <div id="admin-content" style="display: none;">
+
+        <!-- СТАТИСТИКА -->
+        <section class="admin-stats">
+            <h2>📊 Статистика</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-games">0</div>
+                    <div class="stat-label">Игр в базе</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-scores">0</div>
+                    <div class="stat-label">Рекордов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-avg">0</div>
+                    <div class="stat-label">Средний рейтинг</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТАБЛИЦА ИГР -->
+        <section class="admin-table-section">
+            <h2>🎮 Управление играми</h2>
+            
+            <div class="admin-actions">
+                <button id="export-csv" class="admin-btn export">📥 Экспорт в CSV</button>
+                <button id="refresh-btn" class="admin-btn refresh">🔄 Обновить</button>
+            </div>
+            
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Жанр</th>
+                            <th>Рейтинг</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-games-body">
+                        <tr><td colspan="5" style="text-align: center;">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ПОЛЬЗОВАТЕЛЬ -->
+        <section class="admin-user">
+            <p>Вы вошли как: <strong id="admin-email">—</strong></p>
+            <button id="admin-logout" class="admin-btn logout">🚪 Выйти</button>
+        </section>
+
+    </div>
+
+    <!-- ПОДКЛЮЧАЕМ JS -->
+    <script src="js/admin.js"></script>
+
+    <!-- ПОДКЛЮЧАЕМ FIREBASE -->
+    <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    //Импорт базы данных можно пропустить. Добавить в следующий раз
+    import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+    import { getAnalytics } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js';
+import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+    // 2. ⚠️ ВСТАВЬ СВОЙ КОНФИГ ИЗ FIREBASE!
+    const firebaseConfig = {
+apiKey: "AIzaSyD4_hOLr-lAiSWmiWr8vPH0jGrj-siNh4c",
+  authDomain: "gamezone-fb14d.firebaseapp.com",
+  projectId: "gamezone-fb14d",
+  storageBucket: "gamezone-fb14d.firebasestorage.app",
+  messagingSenderId: "144787238101",
+  appId: "1:144787238101:web:0334febc3a972a32f6465c",
+  measurementId: "G-4F1Q7VRXG1"
+    };
+
+    // 3. Инициализация Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const analytics = getAnalytics(app);
+
+    // 4. ПРОВЕРКА ПОДКЛЮЧЕНИЯ (ЗАДАЧА №5)
+    console.log('✅ Firebase подключен!');
+    console.log('📊 Project ID:', firebaseConfig.projectId);
+    console.log('🔥 Firestore готов к работе!');
+
+    // Делаем db доступной глобально (для отладки)
+        // Делаем db доступной глобально (для отладки)
+        window.firebaseConfig = firebaseConfig;
+        window.db = db;
+        window.auth = auth;
+        window.firebaseReady = true;
+    </script>
+
+</body>
+</html>
